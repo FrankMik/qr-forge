@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <!-- Hintergrund -->
+  <rect width="32" height="32" rx="6" fill="#0a0a0f"/>
+  <!-- QR Ecke oben links -->
+  <rect x="4" y="4" width="10" height="10" rx="1.5" stroke="#00e5ff" stroke-width="2" fill="none"/>
+  <rect x="7" y="7" width="4" height="4" rx="0.5" fill="#00e5ff"/>
+  <!-- QR Ecke oben rechts -->
+  <rect x="18" y="4" width="10" height="10" rx="1.5" stroke="#00e5ff" stroke-width="2" fill="none"/>
+  <rect x="21" y="7" width="4" height="4" rx="0.5" fill="#00e5ff"/>
+  <!-- QR Ecke unten links -->
+  <rect x="4" y="18" width="10" height="10" rx="1.5" stroke="#00e5ff" stroke-width="2" fill="none"/>
+  <rect x="7" y="21" width="4" height="4" rx="0.5" fill="#00e5ff"/>
+  <!-- QR Daten-Punkte (Mitte) -->
+  <rect x="18" y="18" width="3" height="3" rx="0.5" fill="#00e5ff"/>
+  <rect x="22" y="18" width="3" height="3" rx="0.5" fill="#00e5ff"/>
+  <rect x="26" y="18" width="3" height="3" rx="0.5" fill="#00e5ff"/>
+  <rect x="18" y="22" width="3" height="3" rx="0.5" fill="#00e5ff"/>
+  <rect x="22" y="22" width="3" height="3" rx="0.5" fill="#00e5ff" opacity="0.4"/>
+  <rect x="26" y="22" width="3" height="3" rx="0.5" fill="#00e5ff"/>
+  <rect x="18" y="26" width="3" height="3" rx="0.5" fill="#00e5ff" opacity="0.4"/>
+  <rect x="22" y="26" width="3" height="3" rx="0.5" fill="#00e5ff"/>
+  <rect x="26" y="26" width="3" height="3" rx="0.5" fill="#00e5ff"/>
+</svg>

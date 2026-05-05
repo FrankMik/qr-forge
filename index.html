@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="QR Forge – Kostenloser QR-Code Generator mit individuellen Stilen, Farben und Logo-Einbettung." />
+  <title>QR Forge</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/print.css" media="print" />
+
+  <!-- QR Library (lokal, kein CDN) -->
+  <script src="js/vendor/qr-code-styling.js"></script>
+</head>
+<body>
+
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb--1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb--2" aria-hidden="true"></div>
+
+  <div class="page-wrapper">
+
+    <!-- THEME TOGGLE -->
+    <button class="theme-toggle" id="theme-toggle" aria-label="Light Mode aktivieren" title="Light Mode">☾</button>
+
+    <!-- HEADER -->
+    <header class="site-header">
+      <span class="header-badge">✦ QR Forge</span>
+      <h1 class="site-title">QR Code Generator</h1>
+      <p class="site-subtitle">// Kostenlos. Im Browser. Kein Server.</p>
+    </header>
+
+    <!-- MAIN GRID -->
+    <main class="main-grid">
+
+      <!-- LEFT COLUMN: CONTROLS -->
+      <div class="controls-col">
+
+        <!-- PANEL 1: CONTENT -->
+        <section class="panel" aria-labelledby="panel-content-title">
+          <h2 class="panel-title" id="panel-content-title">01 — Inhalt</h2>
+
+          <nav class="tab-bar" role="tablist" aria-label="Inhaltstyp">
+            <button class="tab-btn active" role="tab" aria-selected="true"  data-tab="url">URL</button>
+            <button class="tab-btn"        role="tab" aria-selected="false" data-tab="text">Text</button>
+            <button class="tab-btn"        role="tab" aria-selected="false" data-tab="wifi">WiFi</button>
+            <button class="tab-btn"        role="tab" aria-selected="false" data-tab="vcard">vCard</button>
+            <button class="tab-btn"        role="tab" aria-selected="false" data-tab="sms">SMS</button>
+          </nav>
+
+          <!-- URL -->
+          <div class="tab-content active" id="tab-url" role="tabpanel">
+            <div class="field">
+              <label for="input-url">URL / Link</label>
+              <input type="url" id="input-url" placeholder="https://beispiel.de" value="https://github.com" autocomplete="off" />
+            </div>
+          </div>
+
+          <!-- TEXT -->
+          <div class="tab-content" id="tab-text" role="tabpanel">
+            <div class="field">
+              <label for="input-text">Freier Text</label>
+              <textarea id="input-text" placeholder="Dein Text hier..."></textarea>
+            </div>
+          </div>
+
+          <!-- WIFI -->
+          <div class="tab-content" id="tab-wifi" role="tabpanel">
+            <div class="field">
+              <label for="wifi-ssid">WLAN-Name (SSID)</label>
+              <input type="text" id="wifi-ssid" placeholder="Heimnetzwerk" />
+            </div>
+            <div class="field">
+              <label for="wifi-pass">Passwort</label>
+              <input type="text" id="wifi-pass" placeholder="••••••••" />
+            </div>
+            <div class="field">
+              <label for="wifi-sec">Sicherheit</label>
+              <select id="wifi-sec">
+                <option value="WPA">WPA / WPA2</option>
+                <option value="WEP">WEP</option>
+                <option value="">Offen (kein Passwort)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- VCARD -->
+          <div class="tab-content" id="tab-vcard" role="tabpanel">
+            <div class="field-row">
+              <div class="field">
+                <label for="vc-name">Vor- und Nachname</label>
+                <input type="text" id="vc-name" placeholder="Max Mustermann" />
+              </div>
+              <div class="field">
+                <label for="vc-org">Firma</label>
+                <input type="text" id="vc-org" placeholder="Musterfirma GmbH" />
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="vc-phone">Telefon</label>
+                <input type="text" id="vc-phone" placeholder="+49 123 456789" />
+              </div>
+              <div class="field">
+                <label for="vc-email">E-Mail</label>
+                <input type="text" id="vc-email" placeholder="max@beispiel.de" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="vc-web">Webseite</label>
+              <input type="text" id="vc-web" placeholder="https://max.de" />
+            </div>
+          </div>
+
+          <!-- SMS -->
+          <div class="tab-content" id="tab-sms" role="tabpanel">
+            <div class="field">
+              <label for="sms-tel">Telefonnummer</label>
+              <input type="text" id="sms-tel" placeholder="+49 123 456789" />
+            </div>
+            <div class="field">
+              <label for="sms-msg">Nachricht (optional)</label>
+              <textarea id="sms-msg" placeholder="Hallo!"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANEL 2: STYLE -->
+        <section class="panel" aria-labelledby="panel-style-title">
+          <h2 class="panel-title" id="panel-style-title">02 — Stil & Design</h2>
+
+          <div class="field">
+            <label>Schnell-Presets</label>
+            <div class="presets-grid" id="presets" role="group" aria-label="Stil-Presets"></div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="dot-style">Dot-Stil</label>
+              <select id="dot-style">
+                <option value="square">Square</option>
+                <option value="dots">Dots</option>
+                <option value="rounded">Rounded</option>
+                <option value="extra-rounded">Extra Rounded</option>
+                <option value="classy">Classy</option>
+                <option value="classy-rounded">Classy Rounded</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="corner-square-style">Ecken-Rahmen</label>
+              <select id="corner-square-style">
+                <option value="square">Square</option>
+                <option value="dot">Dot</option>
+                <option value="extra-rounded">Extra Rounded</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="corner-dot-style">Ecken-Punkt</label>
+            <select id="corner-dot-style">
+              <option value="square">Square</option>
+              <option value="dot">Dot</option>
+            </select>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="field">
+            <label>Farben</label>
+            <div class="color-grid">
+              <div class="color-field">
+                <input type="color" id="color-dots" value="#000000" aria-label="Dot-Farbe" />
+                <span class="color-label">Dots</span>
+              </div>
+              <div class="color-field">
+                <input type="color" id="color-bg" value="#ffffff" aria-label="Hintergrundfarbe" />
+                <span class="color-label">Hintergrund</span>
+              </div>
+              <div class="color-field">
+                <input type="color" id="color-corners" value="#000000" aria-label="Ecken-Farbe" />
+                <span class="color-label">Ecken</span>
+              </div>
+              <div class="color-field">
+                <input type="color" id="color-corner-dots" value="#000000" aria-label="Ecken-Dot Farbe" />
+                <span class="color-label">Ecken-Dots</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="field">
+            <div class="range-header">
+              <label for="range-size">Größe</label>
+              <output class="range-value" id="val-size" for="range-size">300</output>
+            </div>
+            <input type="range" id="range-size" min="150" max="500" value="300" step="10" />
+          </div>
+
+          <div class="field">
+            <div class="range-header">
+              <label for="range-margin">Rand (Quiet Zone)</label>
+              <output class="range-value" id="val-margin" for="range-margin">10</output>
+            </div>
+            <input type="range" id="range-margin" min="0" max="50" value="10" step="2" />
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="field">
+            <label for="error-correction">Fehlerkorrektur</label>
+            <select id="error-correction">
+              <option value="L">L – 7% (kompakter)</option>
+              <option value="M" selected>M – 15% (empfohlen)</option>
+              <option value="Q">Q – 25% (gut für Logos)</option>
+              <option value="H">H – 30% (mit Logo)</option>
+            </select>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="field">
+            <label>Logo / Bild (optional)</label>
+            <div class="upload-zone" id="upload-zone" role="button" tabindex="0" aria-label="Logo hochladen">
+              <input type="file" id="logo-file" accept="image/*" aria-hidden="true" />
+              <span class="upload-icon">⊕</span>
+              <p class="upload-hint">Klicken zum Hochladen — PNG, SVG, JPG</p>
+              <img id="logo-preview" src="" alt="Logo Vorschau" hidden />
+            </div>
+            <button class="btn btn--ghost btn--sm" id="remove-logo" style="margin-top: 8px; width: 100%">Logo entfernen</button>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="field">
+            <label for="image-type">Ausgabeformat</label>
+            <select id="image-type">
+              <option value="png">PNG (empfohlen)</option>
+              <option value="svg">SVG (Vektor)</option>
+              <option value="jpeg">JPEG</option>
+              <option value="webp">WebP</option>
+            </select>
+          </div>
+        </section>
+
+        <!-- PANEL 3: HISTORY -->
+        <section class="panel" aria-labelledby="panel-history-title">
+          <h2 class="panel-title" id="panel-history-title">03 — Verlauf</h2>
+          <ul class="history-list" id="history-list" aria-label="Zuletzt generierte QR-Codes"></ul>
+          <button class="btn btn--ghost btn--sm" id="clear-history" style="margin-top: 12px; width: 100%">Verlauf löschen</button>
+        </section>
+
+      </div>
+
+      <!-- RIGHT COLUMN: PREVIEW -->
+      <aside class="preview-col">
+        <div class="panel preview-panel">
+          <h2 class="panel-title">Vorschau</h2>
+          <div class="qr-canvas-wrapper">
+            <div id="qr-canvas"></div>
+          </div>
+          <div class="download-grid">
+            <button class="btn btn--ghost" id="dl-png">↓ PNG</button>
+            <button class="btn btn--ghost" id="dl-svg">↓ SVG</button>
+          </div>
+          <button class="btn btn--primary" id="dl-main">↓ Download</button>
+
+          <!-- SHARE & COPY -->
+          <div class="share-row">
+            <button class="btn btn--ghost" id="btn-copy" title="Inhalt kopieren">⎘ Kopieren</button>
+            <button class="btn btn--ghost" id="btn-share" title="QR-Code teilen">↑ Teilen</button>
+          </div>
+
+          <!-- PDF EXPORT -->
+          <div class="pdf-bar" id="pdf-bar">
+            <select id="pdf-layout-select" aria-label="PDF-Layout wählen">
+              <option value="minimal">Minimal – nur QR + Beschriftung</option>
+              <option value="poster">Poster – QR + Titel + Inhalt + Anleitung</option>
+            </select>
+            <button class="btn btn--ghost" id="dl-pdf">⎙ Als PDF</button>
+          </div>
+
+          <div class="divider"></div>
+          <div class="field">
+            <label>Aktueller Inhalt</label>
+            <div class="content-preview" id="content-preview" aria-live="polite">–</div>
+          </div>
+        </div>
+      </aside>
+
+    </main>
+
+    <footer class="site-footer">
+      <p>QR Forge &mdash; Gebaut mit <span>qr-code-styling</span> &mdash; 100% Browser, kein Server</p>
+    </footer>
+
+  </div>
+
+  <!-- Scripts (module type for clean ES6 imports) -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
